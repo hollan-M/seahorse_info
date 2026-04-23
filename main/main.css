@@ -1,0 +1,48 @@
+/* css animation handler */
+@keyframes transPopin {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@keyframes seahorseBoxLoad {
+    0% {
+        opacity: 0;
+        width: 0px; /*150px*/
+        height: 0; /*150px*/
+    }
+    50% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+        width: 150px;
+    }
+    100% {
+        opacity: 1;
+        width: 150px;
+        height: 90px;
+    }
+}
+/*  */
+
+body {
+    background-color: bisque;
+}
+
+#seahorseText {
+    text-align: center;
+    border: 5px solid black;
+    border-radius: 5px;
+    position: absolute;
+    left: 1.5vw;
+    width: 0px;
+    opacity: 0;
+
+    display: flex;
+    align-items: center; /* Vertically aligns content */
+    justify-content: center; /* Optional: Horizontally aligns content */
+    height: 0px; /* Requires a defined height */
+}
