@@ -26,23 +26,100 @@
         height: 90px;
     }
 }
+@keyframes seahorseTransparency {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes seahorseFloat {
+    0% {
+        transform: translate(var(--start-x), var(--start-y)) scale(var(--scale));
+    }
+    50% {
+        transform: translate(var(--end-x), var(--end-y)) scale(var(--scale));
+    }
+    100% {
+        transform: translate(var(--start-x), var(--start-y)) scale(var(--scale));
+    }
+}
+
+@keyframes drift2 {
+    0% {left: var(--end-x); top: var(--start-y); border: 10px solid rgb(25, 29, 72)}
+    100% {left: var(--end-x); top: var(--end-y); border: 0px solid rgb(15, 13, 35); opacity: 0;}
+}
 /*  */
 
+#bgSeahorses {
+    user-select: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0; 
+    overflow: hidden;
+}
+
+#SEAHORSE_FLOAT {
+    z-index: 2;
+    position: absolute;
+    --start-x: 0;
+    --start-y: 0;
+    --end-x: 0;
+    --end-y: 0;
+    animation: drift 5s cubic-bezier(0.45, 0, 0.55, 1) 1;
+    font-size: 0;
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+
+#water_drip {
+    z-index: 1;
+    position: absolute;
+    --start-x: 0;
+    --start-y: 0;
+    --end-x: 0;
+    --end-y: 0;
+    /* animation: drift2 5s cubic-bezier(0.45, 0, 0.55, 1) 1; */
+    font-size: 0;
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+
 body {
-    background-color: bisque;
+    background-color: rgb(15, 13, 35);
+    overflow: hidden;
 }
 
 #seahorseText {
     text-align: center;
-    border: 5px solid black;
+    border: 5px solid rgb(61, 116, 168);
     border-radius: 5px;
     position: absolute;
     left: 1.5vw;
     width: 0px;
     opacity: 0;
-
+    box-shadow: inset 0px 0px 5px 5px rgb(61, 116, 168);
+    color: aqua;
     display: flex;
     align-items: center; /* Vertically aligns content */
     justify-content: center; /* Optional: Horizontally aligns content */
     height: 0px; /* Requires a defined height */
+}
+
+#list {
+    border: 5px solid rgb(61, 116, 168);
+    border-radius: 5px;
+    position: absolute;
+    left: 1.5vw;
+    display: flex;
+    width: 0px;
+    opacity: 0;
+    box-shadow: inset 0px 0px 5px 5px rgb(61, 116, 168);
+    height: 18.5vw;
 }
