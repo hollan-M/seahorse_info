@@ -10,11 +10,12 @@
 @keyframes seahorseBoxLoad {
     0% {
         opacity: 0;
-        width: 0px; /*150px*/
+        width: 150px; /*150px*/
         height: 0; /*150px*/
     }
     50% {
         opacity: 1;
+        width: 150px;
     }
     75% {
         opacity: 1;
@@ -46,6 +47,22 @@
     }
     100% {
         transform: translate(var(--start-x), var(--start-y)) scale(var(--scale));
+    }
+}
+
+@keyframes positionTransition {
+    0% {
+        left: 46vw;
+        top: 42vh;
+        
+    }
+    50% {
+        left: 1.5vw;
+        top: 1.5vh;
+    }
+    100% {
+        left: 1.5vw;
+        top: 1.5vh;
     }
 }
 
@@ -101,7 +118,8 @@ body {
     border: 5px solid rgb(61, 116, 168);
     border-radius: 5px;
     position: absolute;
-    left: 1.5vw;
+    left: 46vw;
+    top: 42vh;
     width: 0px;
     opacity: 0;
     box-shadow: inset 0px 0px 5px 5px rgb(61, 116, 168);
@@ -118,8 +136,9 @@ body {
     position: absolute;
     left: 1.5vw;
     display: flex;
-    width: 0px;
+    width: 181px;
     opacity: 0;
     box-shadow: inset 0px 0px 5px 5px rgb(61, 116, 168);
-    height: 18.5vw;
+    height: 75.5vh;
+    bottom: 1.5vh;
 }
