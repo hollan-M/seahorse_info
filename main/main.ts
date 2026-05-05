@@ -49,11 +49,16 @@ window.setTimeout(()=>{
 }, 500)
 
 // this pmo but here,
-const BGS = document.getElementById("bgSeahorses");
-const LIST = document.getElementById("list");
-const OPENER = document.getElementById("seahorseText");
-const SEAHORSETEXT = document.getElementById("seahorseText");
-const BACKGROUND = document.getElementById("bgSeahorses");
+const BGS = document.getElementById("bgSeahorses")!;
+const LIST = document.getElementById("list")!;
+console.log("???? oohmwawitchu")
+LIST.style.display = "none";
+const FACTLIST = document.getElementById("factList")!;
+FACTLIST.style.display = "none";
+const OPENER = document.getElementById("seahorseText")!;
+const SEAHORSETEXT = document.getElementById("seahorseText")!;
+const BACKGROUND = document.getElementById("bgSeahorses")!;
+const FASTFORWARD = document.getElementById("FF")!;
 window.setTimeout(()=>{
     createText("SEAHORSES", SEAHORSETEXT as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
         let incWait = 0;
@@ -74,7 +79,10 @@ window.setTimeout(()=>{
 }, 2000)
 
 OPENER?.addEventListener("click", (e) => {
+    LIST.style.display = "unset";
     OPENER.style.animation = "positionTransition 5s cubic-bezier(0.45, 0, 0.55, 1) 1 forwards"
+
+    FACTLIST.style.display = "unset";
 
     OPENER.style.opacity = "1";
     OPENER.style.width = "150px";
@@ -86,27 +94,174 @@ OPENER?.addEventListener("click", (e) => {
     window.setTimeout(()=>{
         // begin starting up the list and other visuals
         const LIST = document.getElementById("list")!;
-        LIST.style.opacity = "1";
+        LIST.style.animation = "transPopin 2s cubic-bezier(0.45, 0, 0.55, 1) 1 forwards"
+        FASTFORWARD.style.animation = "transPopin 3s cubic-bezier(0.45, 0, 0.55, 1) 1 forwards"
+
+        let INCREMENTSPEED = 1;
+        FASTFORWARD.addEventListener("click", ()=>{
+            INCREMENTSPEED = 0.25;
+        })
+
         // create list
-        for (let i = 0; i > 5; i++) {
-            console.log(i);
-            createText("SEAHORSES", SEAHORSETEXT as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
-                let incWait = 0;
-                for (const element of text) { // opacity set
-                    element.style.opacity = "0";    
-                    element.style.filter = "initial";
-                }
-                for (const element of text) {
-                    let additive = randomInt(25, 50);
-                    incWait += additive;
-                    window.setTimeout(()=>{
-                        element.style.display = "inline-block";
-                        element.style.position = "relative";
-                        element.style.animation = "transPopin 1s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards"
-                    }, incWait)
-                }
-            })
-        }
+        const FACTLIST = document.getElementById("factList");
+        createText(`The Latin name for seahorse is Hippocampus which means "Horse Caterpillar"`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Seahorses are fish. They live in water, breath through gills and have a swim bladder. However they do not have caudal fins and have a long snake-like tail. They also have a neck and a snout that points down.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Seahorses have excellent eyesight and their eyes are able to work independently on either side of their head. This means they can look forwards and backwards at the same time! This is particularly useful as they hunt for food by sight.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Seahorses have long thin snouts enabling them to probe into nooks and
+      crannies for food. When they find food they suck it up through their
+      snouts like a vacuum cleaner. Their snouts can expand if their prey is
+      larger than the snout. They are not able to chew and have to
+      disintegrate the food as they eat it.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Seahorses eat small crustacea such as Mysis Shrimp. An adult eats 30-50
+      times a day. Seahorse fry (baby seahorses) eat a staggering 3000 pieces
+      of food per day.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Seahorses have a prehensile tail. This allows them to grip onto
+      eelgrass and other weeds and prevents them from being washed away by
+      strong currents and waves.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Seahorses can change colour very quickly and match any surroundings in
+      which it finds itself. They have even been known to turn bright red to
+      match floating debris.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Both males and females also change colour during their courtship
+      display.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+        createText(`Unlike most other fish, seahorses have an exoskeleton. Their bodies are
+      made up of hard, external, bony plates that are fused together with a
+      fleshy covering. They do not have scales.`, FACTLIST as HTMLDivElement, (parent: HTMLDivElement, text: HTMLSpanElement[])=>{
+            let incWait = 0;
+            for (const element of text) { // opacity set
+                element.style.opacity = "0";    
+                element.style.filter = "initial";
+            }
+            for (const element of text) {
+                let additive = INCREMENTSPEED * 35;
+                incWait += additive;
+                window.setTimeout(()=>{
+                    element.style.display = "inline-block";
+                    element.style.position = "relative";
+                    element.style.animation = `textFadeIn ${INCREMENTSPEED}s cubic-bezier(0.76, 0, 0.24, 1) 1 forwards`
+                }, incWait)
+            }
+        })
+              
         // complicated idle animation go lol
 
         window.setInterval(()=>{
@@ -163,7 +318,7 @@ OPENER?.addEventListener("click", (e) => {
             SEAHORSE.style.overflow = "hidden";
             SEAHORSE.style.left = "0";
             SEAHORSE.style.top = "0";
-            SEAHORSE.style.filter = "blur(14px)";
+            SEAHORSE.style.filter = "blur(8px)";
             SEAHORSE.classList.add("SEAHORSE_FLOAT");
             SEAHORSE.style.setProperty("--scale", `${R_SCALE}`);
             SEAHORSE.style.setProperty("--start-x", `${START.x}px`);
@@ -185,7 +340,7 @@ OPENER?.addEventListener("click", (e) => {
                 element.target.remove(); // when animation ends, remove
             })
             // t
-        }, randomInt(0.5, 3) * 700)
+        }, randomInt(1, 3) * 700)
     }, 2000)
 })
 // 

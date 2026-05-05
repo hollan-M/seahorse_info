@@ -70,6 +70,29 @@
     0% {left: var(--end-x); top: var(--start-y); border: 10px solid rgb(25, 29, 72)}
     100% {left: var(--end-x); top: var(--end-y); border: 0px solid rgb(15, 13, 35); opacity: 0;}
 }
+
+@keyframes textFadeIn {
+    0% {
+        opacity: 0;
+        filter: blur(5px);
+        color: white;
+    }
+    25% {
+        opacity: 0.5;
+        filter: blur(5px);
+        color: white;
+    }
+    50% {
+        opacity: 1;
+        filter: blur(2px);
+        color: rgb(0, 155, 155);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        color: aqua;
+    }
+}
 /*  */
 
 #bgSeahorses {
@@ -80,6 +103,7 @@
     left: 0;
     top: 0; 
     overflow: hidden;
+    z-index: -123;
 }
 
 #SEAHORSE_FLOAT {
@@ -136,9 +160,27 @@ body {
     position: absolute;
     left: 1.5vw;
     display: flex;
-    width: 181px;
+    width: 95vw;
     opacity: 0;
     box-shadow: inset 0px 0px 5px 5px rgb(61, 116, 168);
     height: 75.5vh;
     bottom: 1.5vh;
+    backdrop-filter: blur(15px);
+}
+
+#FF {
+    opacity: 0;
+    color: rgb(61, 116, 168);
+    left: 2%;
+    position: absolute;
+    top: 17%;
+}
+
+#factList {
+    position: absolute;
+    left: 1.5vw;
+    width: 95vw;
+    height: 71.5vh;
+    bottom: 1.5vh;
+    margin-left: 30px;
 }
