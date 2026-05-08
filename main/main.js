@@ -46,8 +46,8 @@ const BGS = document.getElementById("bgSeahorses");
 const LIST = document.getElementById("list");
 console.log("???? oohmwawitchu");
 LIST.style.display = "none";
-const FACTLIST = document.getElementById("factList");
-FACTLIST.style.display = "none";
+const FACTPAGE = document.getElementById("factPage");
+FACTPAGE.style.display = "none";
 const OPENER = document.getElementById("seahorseText");
 const SEAHORSETEXT = document.getElementById("seahorseText");
 const BACKGROUND = document.getElementById("bgSeahorses");
@@ -71,9 +71,10 @@ window.setTimeout(() => {
     });
 }, 2000);
 OPENER?.addEventListener("click", (e) => {
+    SEAHORSETEXT.style.cursor = "unset";
     LIST.style.display = "unset";
     OPENER.style.animation = "positionTransition 5s cubic-bezier(0.45, 0, 0.55, 1) 1 forwards";
-    FACTLIST.style.display = "unset";
+    FACTPAGE.style.display = "unset";
     OPENER.style.opacity = "1";
     OPENER.style.width = "150px";
     OPENER.style.height = "90px";
@@ -86,11 +87,10 @@ OPENER?.addEventListener("click", (e) => {
         FASTFORWARD.style.animation = "transPopin 3s cubic-bezier(0.45, 0, 0.55, 1) 1 forwards";
         let INCREMENTSPEED = 1;
         FASTFORWARD.addEventListener("click", () => {
-            INCREMENTSPEED = 0.25;
+            INCREMENTSPEED = 0.1;
         });
         // create list
-        const FACTLIST = document.getElementById("factList");
-        createText(`The Latin name for seahorse is Hippocampus which means "Horse Caterpillar"`, FACTLIST, (parent, text) => {
+        createText(`The Latin name for seahorse is Hippocampus which means "Horse Caterpillar"`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -106,7 +106,7 @@ OPENER?.addEventListener("click", (e) => {
                 }, incWait);
             }
         });
-        createText(`Seahorses are fish. They live in water, breath through gills and have a swim bladder. However they do not have caudal fins and have a long snake-like tail. They also have a neck and a snout that points down.`, FACTLIST, (parent, text) => {
+        createText(`Seahorses are fish. They live in water, breath through gills and have a swim bladder. However they do not have caudal fins and have a long snake-like tail. They also have a neck and a snout that points down.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -122,7 +122,7 @@ OPENER?.addEventListener("click", (e) => {
                 }, incWait);
             }
         });
-        createText(`Seahorses have excellent eyesight and their eyes are able to work independently on either side of their head. This means they can look forwards and backwards at the same time! This is particularly useful as they hunt for food by sight.`, FACTLIST, (parent, text) => {
+        createText(`Seahorses have excellent eyesight and their eyes are able to work independently on either side of their head. This means they can look forwards and backwards at the same time! This is particularly useful as they hunt for food by sight.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -142,7 +142,7 @@ OPENER?.addEventListener("click", (e) => {
       crannies for food. When they find food they suck it up through their
       snouts like a vacuum cleaner. Their snouts can expand if their prey is
       larger than the snout. They are not able to chew and have to
-      disintegrate the food as they eat it.`, FACTLIST, (parent, text) => {
+      disintegrate the food as they eat it.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -160,7 +160,7 @@ OPENER?.addEventListener("click", (e) => {
         });
         createText(`Seahorses eat small crustacea such as Mysis Shrimp. An adult eats 30-50
       times a day. Seahorse fry (baby seahorses) eat a staggering 3000 pieces
-      of food per day.`, FACTLIST, (parent, text) => {
+      of food per day.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -178,7 +178,7 @@ OPENER?.addEventListener("click", (e) => {
         });
         createText(`Seahorses have a prehensile tail. This allows them to grip onto
       eelgrass and other weeds and prevents them from being washed away by
-      strong currents and waves.`, FACTLIST, (parent, text) => {
+      strong currents and waves.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -196,7 +196,7 @@ OPENER?.addEventListener("click", (e) => {
         });
         createText(`Seahorses can change colour very quickly and match any surroundings in
       which it finds itself. They have even been known to turn bright red to
-      match floating debris.`, FACTLIST, (parent, text) => {
+      match floating debris.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -213,7 +213,7 @@ OPENER?.addEventListener("click", (e) => {
             }
         });
         createText(`Both males and females also change colour during their courtship
-      display.`, FACTLIST, (parent, text) => {
+      display.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
@@ -231,7 +231,7 @@ OPENER?.addEventListener("click", (e) => {
         });
         createText(`Unlike most other fish, seahorses have an exoskeleton. Their bodies are
       made up of hard, external, bony plates that are fused together with a
-      fleshy covering. They do not have scales.`, FACTLIST, (parent, text) => {
+      fleshy covering. They do not have scales.`, FACTPAGE, (parent, text) => {
             let incWait = 0;
             for (const element of text) { // opacity set
                 element.style.opacity = "0";
